@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-screener"
+version = "0.1.0"
+description = "Upload CVs and rank them against job criteria with an offline LLM stub"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "python-multipart>=0.0.12",
+]
+
+[project.scripts]
+resume-screener = "resumescreener.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
